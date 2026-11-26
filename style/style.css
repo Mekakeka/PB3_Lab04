@@ -1,0 +1,82 @@
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-image: url(../images/space.jpg);
+      background-size: cover;
+    }
+
+    .scene {
+      position: relative;
+      width: 700px;
+      height: 500px;
+    }
+
+    #earth {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      z-index: 0;
+      animation: depth 8s linear infinite;
+    }
+
+    .ox, .oy {
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      animation-duration: 4s;
+    }
+
+    .ox {
+      animation-name: swing-x;
+      animation-delay: -2s;
+    }
+
+    .oy {
+      animation-name: swing-y;
+    }
+
+    #moon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 120px;
+      transform: translate(-50%, -50%);
+      animation: swing-size 4s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    @keyframes swing-x {
+      from { transform: translateX(-290px); }
+      to   { transform: translateX(290px); }
+    }
+
+    @keyframes swing-y {
+      from { transform: translateY(-100px); }
+      to   { transform: translateY(100px); }
+    }
+
+    @keyframes swing-size {
+      from { transform: translate(-50%, -50%) scale(0.83); }
+      to   { transform: translate(-50%, -50%) scale(1.17); }
+    }
+
+    @keyframes depth {
+      0%, 24.99%   { z-index: 0; }
+      25%, 74.99%  { z-index: 2; }
+      75%, 100%    { z-index: 0; }
+    }
